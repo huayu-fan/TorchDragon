@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TorchDragon · A股量化监控</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>烛龙 TorchDragon</h1>
+        <p class="subtitle">A股量化分析监控平台 · 开眼为昼，闭眼为夜</p>
+      </div>
+      <div class="status">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">连接中…</span>
+        <span id="updatedAt" class="muted"></span>
+      </div>
+    </header>
+
+    <section class="indices" id="indices"></section>
+
+    <section class="row">
+      <div class="card">
+        <h2>市场涨跌分布</h2>
+        <div id="breadth" class="breadth"></div>
+      </div>
+      <div class="card">
+        <h2>触发告警 <span id="alertCount" class="badge">0</span></h2>
+        <div id="alerts" class="alerts"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>自选股监控</h2>
+        <div class="legend"><span class="up">涨</span> / <span class="down">跌</span> 按 A 股习惯配色</div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>代码</th><th>名称</th><th>最新价</th><th>涨跌额</th><th>涨跌幅</th><th>RSI</th><th>信号</th></tr>
+        </thead>
+        <tbody id="watchlistBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card chart-card">
+      <div class="section-head">
+        <h2>走势与技术指标</h2>
+        <select id="symbolSelect" aria-label="选择股票"></select>
+      </div>
+      <div class="chart-legend">
+        <span class="line close">收盘</span>
+        <span class="line fast">MA5</span>
+        <span class="line slow">MA20</span>
+      </div>
+      <svg id="chart" viewBox="0 0 900 320" preserveAspectRatio="xMidYMid meet"></svg>
+    </section>
+
+    <footer class="footer">数据仅用于研究学习，不构成投资建议。市场有风险，决策需谨慎。</footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

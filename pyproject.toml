@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchdragon"
+version = "0.1.0"
+description = "A-share quantitative analysis and monitoring platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "pandas>=2.0,<3.0",
+    "numpy>=1.24,<3.0",
+]
+
+[project.optional-dependencies]
+data = ["akshare>=1.12,<2.0"]
+scheduler = ["apscheduler>=3.10,<4.0"]
+test = ["pytest>=8.0,<9.0"]
+
+[project.scripts]
+torchdragon = "torchdragon.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["torchdragon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,17 @@
+{
+  "watchlist": ["600519", "000858", "300750", "002594", "601318"],
+  "indices": ["000001", "399001", "399006", "000688"],
+  "refresh_interval_seconds": 30,
+  "cache_ttl_seconds": 30,
+  "strategies": {
+    "ma_fast": 5,
+    "ma_slow": 20,
+    "rsi_period": 14
+  },
+  "alerts": [
+    {"id": "surge_up", "type": "price_pct_above", "threshold": 3.0, "label": "涨幅超过 3%"},
+    {"id": "surge_down", "type": "price_pct_below", "threshold": -3.0, "label": "跌幅超过 3%"},
+    {"id": "golden_cross", "type": "ma_golden_cross", "fast": 5, "slow": 20, "label": "MA5 上穿 MA20"},
+    {"id": "death_cross", "type": "ma_death_cross", "fast": 5, "slow": 20, "label": "MA5 下穿 MA20"}
+  ]
+}

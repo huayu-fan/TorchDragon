@@ -1,0 +1,14 @@
+# Core runtime
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pandas>=2.0,<3.0
+numpy>=1.24,<3.0
+
+# A-share market data (optional at runtime; demo provider is used when unavailable)
+akshare>=1.12,<2.0
+
+# Optional scheduler helpers (code falls back to a thread-based loop)
+apscheduler>=3.10,<4.0
+
+# Test
+pytest>=8.0,<9.0
